@@ -1,0 +1,112 @@
+name: Robô Roku (Saimo TV OTA)
+
+# A cada 2 horas confere se saiu Saimo TV novo para Roku. Se saiu, converte o
+# pacote oficial em biblioteca, testa e publica na branch "dist". O lançador
+# instalado na TV baixa a biblioteca nova sozinho na próxima vez que abrir.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "launcher/**"
+      - ".github/workflows/auto-update-roku.yml"
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Gerar de novo mesmo sem versão nova"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roku-ota
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ler o que já está publicado
+        run: |
+          mkdir -p out
+          if git fetch origin dist:dist 2>/dev/null; then
+            git show dist:ota.json > out/dist-ota.json 2>/dev/null || echo '{}' > out/dist-ota.json
+          else
+            echo '{}' > out/dist-ota.json
+          fi
+          cat out/dist-ota.json
+
+      - name: Decidir se precisa construir
+        id: decidir
+        run: |
+          FORCAR=""
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.forcar }}" = "true" ]; then FORCAR="--forcar"; fi
+          python3 tools/robo.py decidir --atual out/dist-ota.json $FORCAR
+
+      - name: Instalar verificador BrightScript (bsc)
+        if: steps.decidir.outputs.construir == 'true'
+        run: npm install -g brighterscript@0
+
+      - name: Converter o pacote oficial em biblioteca
+        if: steps.decidir.outputs.construir == 'true'
+        run: python3 tools/build_lib.py --out out --rev "${{ steps.decidir.outputs.rev }}"
+
+      - name: Portão de qualidade (bsc)
+        if: steps.decidir.outputs.construir == 'true'
+        run: python3 tools/robo.py bsc --oficial out/oficial-src --lib out/lib-src --lancador launcher
+
+      - name: Montar lançador e ota.json
+        if: steps.decidir.outputs.construir == 'true'
+        run: |
+          (cd launcher && zip -q -r -X ../out/SaimoTV-Roku-Lancador.zip .)
+          python3 tools/robo.py ota --build out/build-info.json --saida out/ota.json
+
+      - name: Publicar na branch dist
+        if: steps.decidir.outputs.construir == 'true'
+        run: |
+          set -e
+          TAG=$(python3 -c "import json;print(json.load(open('out/build-info.json'))['tag'])")
+          git config user.name "saimo-roku-robo"
+          git config user.email "saimo-roku-robo@users.noreply.github.com"
+          rm -rf ../pub
+          if git show-ref --verify --quiet refs/heads/dist; then
+            git worktree add ../pub dist
+          else
+            git worktree add --detach ../pub
+            (cd ../pub && git checkout --orphan dist && git rm -rf -q . || true)
+          fi
+          cp out/saimo-lib.zip out/ota.json out/SaimoTV-Roku-Lancador.zip ../pub/
+          printf '# Saimo TV Roku - arquivos publicados pelo robô\n\nNão edite esta branch: ela é gerada automaticamente.\n' > ../pub/README.md
+          cd ../pub
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Saimo TV Roku ${TAG}"
+          git tag -f "${TAG}"
+          git push origin dist
+          git push -f origin "refs/tags/${TAG}"
+          echo "Publicado ${TAG}"
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Robô Roku"
+            echo "- Versão oficial: ${{ steps.decidir.outputs.versao_oficial }}"
+            echo "- Construiu: ${{ steps.decidir.outputs.construir }}"
+            if [ -f out/ota.json ]; then echo '```json'; cat out/ota.json; echo '```'; fi
+          } >> "$GITHUB_STEP_SUMMARY"

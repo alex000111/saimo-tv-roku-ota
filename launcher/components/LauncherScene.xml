@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Saimo TV - Lançador OTA
+  Esta é a única Scene do canal. Ela baixa a biblioteca do Saimo (ComponentLibrary)
+  e põe o app (SaimoLib:MainScene, um Group) dentro de si.
+  Os campos abaixo são os mesmos que o main.brs oficial usa na cena.
+-->
+<component name="LauncherScene" extends="Scene">
+  <interface>
+    <field id="deepLink" type="assocarray" onChange="onDeepLink" />
+    <field id="sairDoApp" type="boolean" alwaysNotify="true" />
+    <field id="memoriaBaixa" type="boolean" alwaysNotify="true" onChange="onMemoriaBaixa" />
+  </interface>
+
+  <children>
+    <Poster id="fundo" width="1920" height="1080" uri="pkg:/images/splash_fhd.png" />
+    <Rectangle id="faixa" width="1920" height="230" translation="[0, 820]" color="0x0B0E14E6" visible="false" />
+    <Label id="status" width="1700" height="60" translation="[110, 850]" horizAlign="center" color="0xFFFFFFFF" text="">
+      <Font role="font" uri="pkg:/fonts/Roboto-Medium.ttf" size="34" />
+    </Label>
+    <Label id="detalhe" width="1700" height="120" translation="[110, 915]" horizAlign="center" wrap="true" color="0xAAB0BBFF" text="">
+      <Font role="font" uri="pkg:/fonts/Roboto-Regular.ttf" size="24" />
+    </Label>
+  </children>
+
+  <script type="text/brightscript" uri="pkg:/components/LauncherScene.brs" />
+</component>

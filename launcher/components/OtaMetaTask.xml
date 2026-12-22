@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Baixa o ota.json (qual é a versão mais nova da biblioteca e de onde baixar). -->
+<component name="OtaMetaTask" extends="Task">
+  <interface>
+    <field id="urls" type="array" />
+    <field id="resultado" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/OtaMetaTask.brs" />
+</component>
