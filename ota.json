@@ -1,21 +1,21 @@
 {
-  "versao": "3.14.1",
+  "versao": "3.14.2",
   "rev": 1,
-  "tag": "lib-v3.14.1-r1",
-  "tag_name": "v3.14.1",
+  "tag": "lib-v3.14.2-r1",
+  "tag_name": "v3.14.2",
   "lib_urls": [
-    "https://raw.githubusercontent.com/alex000111/saimo-tv-roku-ota/lib-v3.14.1-r1/saimo-lib.zip",
-    "https://cdn.jsdelivr.net/gh/alex000111/saimo-tv-roku-ota@lib-v3.14.1-r1/saimo-lib.zip"
+    "https://raw.githubusercontent.com/alex000111/saimo-tv-roku-ota/lib-v3.14.2-r1/saimo-lib.zip",
+    "https://cdn.jsdelivr.net/gh/alex000111/saimo-tv-roku-ota@lib-v3.14.2-r1/saimo-lib.zip"
   ],
-  "sha256": "3915098ac2cfe54bdfe58106d3ac2bb83848e213dbde01f0a90a00e5fc82d1c1",
-  "bytes": 1261962,
-  "publicadoEm": "2026-12-26T17:45:51Z",
+  "sha256": "45b670e19604f0f17888ac88ef2f33798f46dded6c9d2bdab4107c9edffbe939",
+  "bytes": 1261964,
+  "publicadoEm": "2026-12-27T01:43:08Z",
   "oficial": {
-    "versao": "3.14.1",
-    "tag": "v3.14.1",
-    "url": "https://github.com/SaimoTV/saimo-downloads/releases/download/v3.14.1/SaimoTV-Roku.zip",
-    "sha256": "6d6202e5fc425f80bc59ff65053364d4f4835f6e97b2a434eb5a75fc7e6a385b",
-    "publicadoEm": "2026-12-26T16:45:10Z"
+    "versao": "3.14.2",
+    "tag": "v3.14.2",
+    "url": "https://github.com/SaimoTV/saimo-downloads/releases/download/v3.14.2/SaimoTV-Roku.zip",
+    "sha256": "8ca81f45ada98b48c290b4cc903d3336867e093e1d708e1f71926c8b69e6e8f2",
+    "publicadoEm": "2026-12-27T00:22:56Z"
   },
   "avisos": [],
   "lancador": "https://raw.githubusercontent.com/alex000111/saimo-tv-roku-ota/dist/SaimoTV-Roku-Lancador.zip"
