@@ -1,21 +1,21 @@
 {
-  "versao": "3.16.0",
+  "versao": "3.17.0",
   "rev": 1,
-  "tag": "lib-v3.16.0-r1",
-  "tag_name": "v3.16.0",
+  "tag": "lib-v3.17.0-r1",
+  "tag_name": "v3.17.0",
   "lib_urls": [
-    "https://raw.githubusercontent.com/alex000111/saimo-tv-roku-ota/lib-v3.16.0-r1/saimo-lib.zip",
-    "https://cdn.jsdelivr.net/gh/alex000111/saimo-tv-roku-ota@lib-v3.16.0-r1/saimo-lib.zip"
+    "https://raw.githubusercontent.com/alex000111/saimo-tv-roku-ota/lib-v3.17.0-r1/saimo-lib.zip",
+    "https://cdn.jsdelivr.net/gh/alex000111/saimo-tv-roku-ota@lib-v3.17.0-r1/saimo-lib.zip"
   ],
-  "sha256": "7510be681a8abc6c82ca02249c4676df1e1ce6208657d408817f9fe722e89ae2",
-  "bytes": 1299639,
-  "publicadoEm": "2026-12-28T19:15:51Z",
+  "sha256": "a1160f4e1706130777e3c0de2ac6cfb8eff4c70ed24a0fe0de8212b455666ec1",
+  "bytes": 1302903,
+  "publicadoEm": "2026-12-29T03:04:20Z",
   "oficial": {
-    "versao": "3.16.0",
-    "tag": "v3.16.0",
-    "url": "https://github.com/SaimoTV/saimo-downloads/releases/download/v3.16.0/SaimoTV-Roku.zip",
-    "sha256": "d8a0d08f8a0dc18279af2d96e81c986d75386f3eeb979a214b44c315ac0777d2",
-    "publicadoEm": "2026-12-28T17:35:42Z"
+    "versao": "3.17.0",
+    "tag": "v3.17.0",
+    "url": "https://github.com/SaimoTV/saimo-downloads/releases/download/v3.17.0/SaimoTV-Roku.zip",
+    "sha256": "6b85e65becee5d0b93ed691bec2319d743d24b93d299f02be5d83c324764692e",
+    "publicadoEm": "2026-12-28T20:59:29Z"
   },
   "avisos": [
     "URL do VersaoTask mudou; o aviso de versão pode citar a versão oficial"
